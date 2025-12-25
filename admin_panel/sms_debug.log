@@ -1,0 +1,31 @@
+Array
+(
+    [0] => Phone: 03001112233
+    [1] => Message length: 152
+    [2] => From: CourierPro Inc.
+    [3] => SQL Query: INSERT INTO sms_notifications (
+        recipient_phone, 
+        recipient_name, 
+        message, 
+        message_type, 
+        status, 
+        sent_by,
+        sent_at,
+        delivery_report,
+        created_at
+    ) VALUES (
+        '03001112233',
+        'Customer',
+        'Dear Customer,\r\n\r\nYour courier rgd is in transit to the destination branch. Expected arrival: within 24-48 hours.\r\n\r\nTrack your shipment on our website.',
+        'in_transit',
+        'sent',
+        1,
+        '2025-12-16 20:44:02',
+        'SMS saved to database',
+        '2025-12-16 20:44:02'
+    )
+    [4] => SUCCESS: SMS ID = 10
+    [5] => VERIFIED: SMS exists in database
+)
+
+

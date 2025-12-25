@@ -1,0 +1,46 @@
+<?php
+session_start();
+include('config.php');
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    echo json_encode(['success' => false, 'message' => 'Please login first']);
+    exit();
+}
+
+// Get report parameters
+$report_type = $_POST['report_type'] ?? '';
+$format = $_POST['format'] ?? 'csv';
+$start_date = $_POST['start_date'] ?? date('Y-m-d', strtotime('-7 days'));
+$end_date = $_POST['end_date'] ?? date('Y-m-d');
+$city = $_POST['city'] ?? 'all';
+$courier_type = $_POST['courier_type'] ?? 'all';
+
+// Validate parameters
+if (empty($report_type)) {
+    echo json_encode(['success' => false, 'message' => 'Report type is required']);
+    exit();
+}
+
+// Log the report generation
+$user_id = $_SESSION['user_id'];
+$log_sql = "INSERT INTO report_logs (user_id, report_type, format, start_date, end_date, generated_at) 
+            VALUES ('$user_id', '$report_type', '$format', '$start_date', '$end_date', NOW())";
+$conn->query($log_sql);
+
+// Redirect to generate_report.php with parameters
+$params = http_build_query([
+    'report_type' => $report_type,
+    'format' => $format,
+    'start_date' => $start_date,
+    'end_date' => $end_date,
+    'city' => $city,
+    'courier_type' => $courier_type
+]);
+
+echo json_encode([
+    'success' => true,
+    'message' => 'Report generated successfully',
+    'download_url' => 'generate_report.php?' . $params
+]);
+?>
